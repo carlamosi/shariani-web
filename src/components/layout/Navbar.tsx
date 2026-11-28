@@ -79,8 +79,13 @@ export function Navbar() {
         href: `/${currentLocale}#colabora`,
         label: tr.nav.colabora,
       },
+      {
+        id: 'apadrina',
+        href: `/${currentLocale}#apadrina`,
+        label: tr.nav.apadrina,
+      },
     ],
-    [currentLocale, isHome, tr.nav.project, tr.nav.obres, tr.nav.impact, tr.nav.blog, tr.nav.colabora]
+    [currentLocale, isHome, tr.nav.project, tr.nav.obres, tr.nav.impact, tr.nav.blog, tr.nav.colabora, tr.nav.apadrina]
   );
 
   // ── Scroll & Header Height ────────────────────────────────────────────────
@@ -211,14 +216,20 @@ export function Navbar() {
   }, [menuOpen]);
 
   const handleNavClick = () => {
+    // Unlock now, not in the effect: the anchor scroll runs before React re-renders.
+    document.body.style.overflow = '';
     setMenuOpen(false);
     setLangOpen(false);
   };
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-out ${
-        isScrolled || menuOpen
+      className={`fixed top-0 left-0 right-0 z-50 transition-[height,background-color,border-color,box-shadow] duration-300 ease-out ${
+        // No backdrop-filter while the menu is open: it would make the header the
+        // containing block of the fixed overlay and clip it to the header's height.
+        menuOpen
+          ? 'h-14 bg-[var(--ivory)] border-b border-[var(--border)]/80'
+          : isScrolled
           ? 'h-14 bg-[var(--ivory)]/92 backdrop-blur-md border-b border-[var(--border)]/80 shadow-[0_2px_12px_rgba(0,0,0,0.04)]'
           : 'h-16 bg-gradient-to-b from-black/60 via-black/20 to-transparent backdrop-blur-[2px] border-b border-white/[0.08]'
       }`}

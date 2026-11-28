@@ -28,6 +28,10 @@ function IconInstagram() {
   );
 }
 
+// successBody is rendered as HTML, so user input must be escaped first.
+const escapeHtml = (v: string) =>
+  v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
 export function Contact() {
   const { tr } = useLang();
   const c = tr.contact;
@@ -47,12 +51,12 @@ export function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) {
+    if (name.trim().length < 2) {
       setStatus('error');
       setErrorMessage(c.errName || 'Por favor, indica tu nombre.');
       return;
     }
-    if (!email.trim() || !email.includes('@')) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       setStatus('error');
       setErrorMessage(c.errEmail || 'Por favor, introduce un correo electrónico válido.');
       return;
@@ -226,7 +230,7 @@ export function Contact() {
                   dangerouslySetInnerHTML={{
                     __html:
                       typeof c.successBody === 'function'
-                        ? c.successBody(email)
+                        ? c.successBody(escapeHtml(email.trim()))
                         : `Hemos recibido tu propuesta. El equipo de coordinación de La Vall te responderá con la máxima brevedad a ${email}.`,
                   }}
                 />

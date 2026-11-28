@@ -3,7 +3,18 @@ export type Lang = 'CA' | 'ES' | 'EN';
 export const t = {
   CA: {
     /* ── Navbar ── */
+    sponsorship: {
+      heading: "Apadrina un infant i cobreix el seu curs sencer",
+      body: "La teva aportació cobreix les despeses escolars d'un alumne de l'escola durant els tres trimestres del curs. Inscriu-te al formulari i ens posarem en contacte amb tu.",
+      cta: "Vull apadrinar",
+      note: "S'obre el formulari d'inscripció.",
+      cardTitle: "Què inclou",
+      cardSub: "Despeses escolars dels tres trimestres del curs.",
+      items: ["Matrícula i ensenyament", "Uniforme escolar", "Avaluacions", "Activitats escolars", "Material escolar"],
+    },
+
     nav: {
+      apadrina: "Apadrina",
       home: 'Inici',
       project: 'El projecte',
       obres: 'Obres',
@@ -567,7 +578,18 @@ export const t = {
      CASTELLANO
   ════════════════════════════════════════════ */
   ES: {
+    sponsorship: {
+      heading: "Apadrina a un niño y cubre su curso entero",
+      body: "Tu aportación cubre los gastos escolares de un alumno de la escuela durante los tres trimestres del curso. Inscríbete en el formulario y nos pondremos en contacto contigo.",
+      cta: "Quiero apadrinar",
+      note: "Se abre el formulario de inscripción.",
+      cardTitle: "Qué incluye",
+      cardSub: "Gastos escolares de los tres trimestres del curso.",
+      items: ["Matrícula y enseñanza", "Uniforme escolar", "Evaluaciones", "Actividades escolares", "Material escolar"],
+    },
+
     nav: {
+      apadrina: "Apadrina",
       home: 'Inicio',
       project: 'El proyecto',
       obres: 'Obras',
@@ -1111,7 +1133,18 @@ export const t = {
      ENGLISH
   ════════════════════════════════════════════ */
   EN: {
+    sponsorship: {
+      heading: "Sponsor a child and cover their whole school year",
+      body: "Your contribution covers a pupil's school costs across the three terms of the school year. Sign up through the form and we will get in touch with you.",
+      cta: "I want to sponsor",
+      note: "Opens the sign-up form.",
+      cardTitle: "What it includes",
+      cardSub: "School costs for all three terms of the year.",
+      items: ["Enrolment and tuition", "School uniform", "Assessments", "School activities", "School supplies"],
+    },
+
     nav: {
+      apadrina: "Sponsor",
       home: 'Home',
       project: 'The project',
       obres: 'Works',

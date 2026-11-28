@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
+import { Sponsorship } from '@/components/sections/Sponsorship';
 import { CopyBizumButton } from '@/components/ui/CopyBizumButton';
 import {
   Heart,
@@ -565,6 +566,8 @@ export default async function DonarPage({
             </div>
           </div>
         </section>
+
+        <Sponsorship />
       </main>
 
       <Footer />
