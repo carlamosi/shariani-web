@@ -11,7 +11,6 @@ import { Impact } from '@/components/sections/Impact';
 import { HowToHelp } from '@/components/sections/HowToHelp';
 import { Testimonials } from '@/components/sections/Testimonials';
 import { Contact } from '@/components/sections/Contact';
-import { Sponsorship } from '@/components/sections/Sponsorship';
 import { MediaStrip } from '@/components/sections/MediaStrip';
 import { Footer } from '@/components/layout/Footer';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
@@ -58,7 +57,6 @@ export default async function HomePage({
         <ImprovementsTeaser />
         <Impact />
         <HowToHelp />
-        <Sponsorship />
         <Testimonials />
         <Contact />
         <MediaStrip />
