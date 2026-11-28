@@ -10,7 +10,6 @@ import { Sponsorship } from '@/components/sections/Sponsorship';
 import { CopyBizumButton } from '@/components/ui/CopyBizumButton';
 import {
   Heart,
-  QrCode,
   ExternalLink,
   CheckCircle2,
   FileText,
@@ -377,23 +376,9 @@ export default async function DonarPage({
                     labelCopy={copy.bizumCopy}
                     labelCopied={copy.bizumCopied}
                   />
-                  <div className="flex items-center gap-2 text-xs text-white/70">
-                    <QrCode className="w-4 h-4" />
-                    <span>O escanea el código en tu app</span>
-                  </div>
                 </div>
               </div>
 
-              <div className="space-y-3 pt-4 border-t border-white/10">
-                <p className="text-sm font-semibold text-white">
-                  {copy.bizumStepsTitle}
-                </p>
-                <ol className="list-decimal list-inside space-y-2 text-sm text-white/80 leading-relaxed">
-                  {copy.bizumSteps.map((step, idx) => (
-                    <li key={idx}>{step}</li>
-                  ))}
-                </ol>
-              </div>
             </div>
 
             {/* 2. Teaming & iHelp Grid */}

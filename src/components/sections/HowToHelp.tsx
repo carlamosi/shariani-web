@@ -1,16 +1,10 @@
 'use client';
 
-import { useState } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
 import {
-  ChevronDown,
   ChevronRight,
   ExternalLink,
   Heart,
   HeartHandshake,
-  Info,
-  QrCode,
   Users,
   Building2,
 } from 'lucide-react';
@@ -21,9 +15,6 @@ export function HowToHelp() {
   const { lang, tr } = useLang();
   const locale = lang.toLowerCase();
   const d = tr.donar;
-
-  // ── Bizum Accordion State ────────────────────────────────────────────────
-  const [bizumFaqOpen, setBizumFaqOpen] = useState(true);
 
   const ihelpUrl = DONATION_CONFIG.ihelpUrl || 'https://www.ihelp.org.es/';
   const teamingUrl =
@@ -157,94 +148,6 @@ export function HowToHelp() {
                 )}
               </div>
 
-              {/* QR Code sutil y elegante */}
-              {DONATION_CONFIG.bizumQr && (
-                <div
-                  className="flex flex-col items-center justify-center p-2 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-xs self-start sm:self-auto shrink-0 shadow-sm transition-transform duration-200 hover:scale-105"
-                  title="Bizum Solidario 03367"
-                >
-                  <div className="relative w-16 h-16 sm:w-20 sm:h-20 bg-white p-1 rounded-xl shadow-xs shrink-0 flex items-center justify-center">
-                    <Image
-                      src={DONATION_CONFIG.bizumQr}
-                      alt="QR Bizum 03367"
-                      width={80}
-                      height={80}
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                  <span
-                    className="text-[10px] font-semibold text-white/90 uppercase tracking-wider flex items-center gap-1 mt-1.5"
-                    style={{ fontFamily: 'var(--font-body)' }}
-                  >
-                    <QrCode size={11} strokeWidth={2.2} className="text-white/80" aria-hidden="true" />
-                    Bizum QR
-                  </span>
-                </div>
-              )}
-            </div>
-
-            {/* Acordeón ¿Cómo donar por Bizum? (líneas sobrias, sin glossy) */}
-            <div className="rounded-xl border border-white/20 bg-white/[0.05] overflow-hidden transition-all duration-200 max-w-lg">
-              <button
-                type="button"
-                onClick={() => setBizumFaqOpen(!bizumFaqOpen)}
-                aria-expanded={bizumFaqOpen}
-                aria-controls="bizum-faq-content"
-                id="bizum-faq-trigger"
-                className="w-full flex items-center justify-between p-3.5 sm:p-4 text-left text-white hover:bg-white/[0.05] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
-                style={{ fontFamily: 'var(--font-body)' }}
-              >
-                <div className="flex items-center gap-2.5 sm:gap-3">
-                  <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-                    <Info
-                      size={13}
-                      strokeWidth={2.2}
-                      className="text-white"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <span className="text-sm sm:text-base font-medium text-white">
-                    {d.bizumFaqTitle || '¿Cómo donar por Bizum?'}
-                  </span>
-                </div>
-                <ChevronDown
-                  size={18}
-                  strokeWidth={2}
-                  className={`text-white/80 transition-transform duration-200 shrink-0 ${
-                    bizumFaqOpen ? 'rotate-180' : ''
-                  }`}
-                  aria-hidden="true"
-                />
-              </button>
-
-              <div
-                id="bizum-faq-content"
-                role="region"
-                aria-labelledby="bizum-faq-trigger"
-                className={`px-3.5 sm:px-4 pb-3.5 sm:pb-4 pt-0 transition-all duration-200 ${
-                  bizumFaqOpen ? 'block' : 'hidden'
-                }`}
-              >
-                <p
-                  className="text-xs sm:text-sm text-white/85 leading-relaxed pl-7 sm:pl-9"
-                  style={{ fontFamily: 'var(--font-body)' }}
-                >
-                  {d.bizumFaqContent ||
-                    'Entra en tu app bancaria, selecciona la opción Bizum, introduce el código 03367 y confirma la donación.'}
-                </p>
-                <div className="pl-7 sm:pl-9 pt-2">
-                  <Link
-                    href={`/${locale}/donar`}
-                    className="inline-flex items-center gap-1 text-xs text-white underline underline-offset-4 font-semibold hover:text-white/80"
-                  >
-                    {locale === 'ca'
-                      ? 'Guia completa de donacions i desgravació fiscal →'
-                      : locale === 'en'
-                      ? 'Full donation guide & tax deductions →'
-                      : 'Guía completa de donaciones y desgravación fiscal →'}
-                  </Link>
-                </div>
-              </div>
             </div>
           </div>
 
