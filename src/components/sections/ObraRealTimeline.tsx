@@ -228,16 +228,23 @@ function StepItem({ label, action }: { label: string; action: string }) {
    VideoLightbox — accessible modal with focus trap, Esc close,
    backdrop close, return focus
    ───────────────────────────────────────────────────────────── */
+const VIDEO_SRC: Record<string, string> = {
+  '2026': 'https://www.youtube-nocookie.com/embed/9G5SYwl5JeU?autoplay=1&rel=0',
+  '2027': '/videos/labdoo-shariani.mp4',
+};
+
 function VideoLightbox({
   open,
   onClose,
   label,
+  src,
   closeAriaLabel,
   triggerEl,
 }: {
   open: boolean;
   onClose: () => void;
   label: string;
+  src: string;
   closeAriaLabel: string;
   triggerEl: HTMLElement | null;
 }) {
@@ -287,13 +294,25 @@ function VideoLightbox({
           ✕
         </button>
         <div className="relative w-full aspect-video">
-          <iframe
-            src="https://www.youtube-nocookie.com/embed/9G5SYwl5JeU?autoplay=1&rel=0"
-            title={label}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-            className="absolute inset-0 w-full h-full border-0"
-          />
+          {src.endsWith('.mp4') ? (
+            <video
+              src={src}
+              poster={src.replace('.mp4', '-poster.jpg')}
+              aria-label={label}
+              controls
+              autoPlay
+              playsInline
+              className="absolute inset-0 w-full h-full bg-black"
+            />
+          ) : (
+            <iframe
+              src={src}
+              title={label}
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="absolute inset-0 w-full h-full border-0"
+            />
+          )}
         </div>
       </div>
     </div>
@@ -333,7 +352,7 @@ function YearRow({
   data: YearRowData;
   index: number;
   photo: typeof YEAR_PHOTOS[number];
-  onVideoClick: (btn: HTMLElement) => void;
+  onVideoClick: (btn: HTMLElement, year: string) => void;
   donateHref: string;
   projectHref: string;
 }) {
@@ -451,7 +470,7 @@ function YearRow({
             <div className="pt-3">
               <button
                 type="button"
-                onClick={(e) => onVideoClick(e.currentTarget)}
+                onClick={(e) => onVideoClick(e.currentTarget, data.year)}
                 className="inline-flex items-center gap-3 px-4 py-2.5 rounded-full bg-[var(--paper)] hover:bg-[var(--border-light)] border border-[var(--forest)]/30 hover:border-[var(--forest)] text-[var(--ink)] shadow-xs transition-all duration-200 cursor-pointer min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--forest)] group"
                 style={{ fontFamily: 'var(--font-body)' }}
                 aria-label={data.videoLabel || data.videoLink}
@@ -546,7 +565,10 @@ export function ObraRealTimeline() {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [triggerEl, setTriggerEl] = useState<HTMLElement | null>(null);
 
-  const handleOpenVideo = useCallback((btn: HTMLElement) => {
+  const [videoYear, setVideoYear] = useState('2026');
+
+  const handleOpenVideo = useCallback((btn: HTMLElement, year: string) => {
+    setVideoYear(year);
     setTriggerEl(btn);
     setLightboxOpen(true);
   }, []);
@@ -559,7 +581,7 @@ export function ObraRealTimeline() {
   const donateHref = `/${lang.toLowerCase()}#donar`;
   const projectHref = `/${lang.toLowerCase()}#proyecto`;
 
-  const videoRow = content.years.find((y) => y.videoLink);
+  const videoRow = content.years.find((y) => y.year === videoYear);
   const videoLabel = videoRow?.videoLabel || content.defaultVideoLabel;
 
   return (
@@ -714,6 +736,7 @@ export function ObraRealTimeline() {
         open={lightboxOpen}
         onClose={handleCloseVideo}
         label={videoLabel}
+        src={VIDEO_SRC[videoYear]}
         closeAriaLabel={content.closeVideo}
         triggerEl={triggerEl}
       />

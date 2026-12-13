@@ -6,7 +6,6 @@ import { notFound } from 'next/navigation';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
-import { Sponsorship } from '@/components/sections/Sponsorship';
 import { CopyBizumButton } from '@/components/ui/CopyBizumButton';
 import {
   Heart,
@@ -114,7 +113,7 @@ const COPY: Record<Locale, PageCopy> = {
     ],
     companiesHeading: '¿Eres una empresa o entidad?',
     companiesDesc:
-      'Si representas a una empresa o fundación interesada en patrocinar un hito constructivo (como el futuro pozo de agua potable o la biblioteca escolar), o en donar materiales escolares o sanitarios, escríbenos directamente.',
+      'Si representas a una empresa o fundación interesada en patrocinar un hito constructivo (como la biblioteca escolar), o en donar materiales escolares o sanitarios, escríbenos directamente.',
     companiesContact: 'Contactar para colaboraciones de empresa',
   },
   ca: {
@@ -174,7 +173,7 @@ const COPY: Record<Locale, PageCopy> = {
     ],
     companiesHeading: 'Ets una empresa o entitat?',
     companiesDesc:
-      'Si representes una empresa o fundació interessada a patrocinar una fita constructiva (com el futur pou d’aigua potable o la biblioteca escolar), o a donar material escolar o sanitari, escriu-nos.',
+      'Si representes una empresa o fundació interessada a patrocinar una fita constructiva (com la biblioteca escolar), o a donar material escolar o sanitari, escriu-nos.',
     companiesContact: 'Contactar per col·laboracions d’empresa',
   },
   en: {
@@ -234,7 +233,7 @@ const COPY: Record<Locale, PageCopy> = {
     ],
     companiesHeading: 'Are you a company or organization?',
     companiesDesc:
-      'If you represent a company or foundation interested in sponsoring a major milestone (such as the planned drinking water well or the school library), or donating materials, please get in touch.',
+      'If you represent a company or foundation interested in sponsoring a major milestone (such as the school library), or donating materials, please get in touch.',
     companiesContact: 'Contact for corporate partnerships',
   },
 };
@@ -551,8 +550,6 @@ export default async function DonarPage({
             </div>
           </div>
         </section>
-
-        <Sponsorship />
       </main>
 
       <Footer />

@@ -79,13 +79,8 @@ export function Navbar() {
         href: `/${currentLocale}#colabora`,
         label: tr.nav.colabora,
       },
-      {
-        id: 'apadrina',
-        href: `/${currentLocale}#apadrina`,
-        label: tr.nav.apadrina,
-      },
     ],
-    [currentLocale, isHome, tr.nav.project, tr.nav.obres, tr.nav.impact, tr.nav.blog, tr.nav.colabora, tr.nav.apadrina]
+    [currentLocale, isHome, tr.nav.project, tr.nav.obres, tr.nav.impact, tr.nav.blog, tr.nav.colabora]
   );
 
   // ── Scroll & Header Height ────────────────────────────────────────────────

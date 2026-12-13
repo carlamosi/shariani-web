@@ -1,9 +1,7 @@
 'use client';
 
 import {
-  ArrowUpRight,
   Building2,
-  Check,
   ChevronRight,
   ExternalLink,
   Heart,
@@ -13,12 +11,9 @@ import { CopyBizumButton } from '@/components/ui/CopyBizumButton';
 import { useLang } from '@/context/LangContext';
 import { DONATION_CONFIG } from '@/data/donationConfig';
 
-const SPONSOR_FORM_URL = 'https://forms.gle/syyGMY9kBKWLsoQq9';
-
 export function HowToHelp() {
   const { tr } = useLang();
   const d = tr.donar;
-  const sp = tr.sponsorship;
 
   const ihelpUrl = DONATION_CONFIG.ihelpUrl || 'https://www.ihelp.org.es/';
   const teamingUrl =
@@ -82,57 +77,8 @@ export function HowToHelp() {
           </p>
         </div>
 
-        {/* ── Dos peticiones principales: apadrinar y Bizum ─────────────────── */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6 items-stretch">
-          {/* Apadrinar */}
-          <div
-            id="apadrina"
-            className="scroll-mt-24 flex flex-col rounded-2xl bg-[#F6E7CF] text-[var(--ink)] p-6 sm:p-8 shadow-sm"
-          >
-            <h3
-              className="text-2xl sm:text-3xl font-normal leading-tight mb-3 text-balance"
-              style={{ fontFamily: 'var(--font-editorial)' }}
-            >
-              {sp.heading}
-            </h3>
-            <p
-              className="text-sm sm:text-base text-[var(--ink-muted)] leading-relaxed mb-5 text-pretty"
-              style={{ fontFamily: 'var(--font-body)' }}
-            >
-              {sp.body}
-            </p>
-            <ul className="mb-6 divide-y divide-[#E3CFA9]">
-              {sp.items.map((item: string) => (
-                <li
-                  key={item}
-                  className="flex items-center gap-3 py-2.5 text-sm font-medium"
-                  style={{ fontFamily: 'var(--font-body)' }}
-                >
-                  <Check
-                    size={18}
-                    strokeWidth={2}
-                    className="shrink-0 text-[var(--forest)]"
-                    aria-hidden="true"
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-auto">
-              <a
-                href={SPONSOR_FORM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-[var(--forest)] hover:bg-[var(--forest-dark)] text-white text-sm font-semibold transition-[background-color,transform] duration-200 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--forest)] focus-visible:ring-offset-2"
-                style={{ fontFamily: 'var(--font-body)' }}
-              >
-                {sp.cta}
-                <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />
-              </a>
-              <p className="mt-3 text-xs text-[var(--text-secondary)]">{sp.note}</p>
-            </div>
-          </div>
-
+        {/* ── Petición principal: Bizum ─────────────────── */}
+        <div className="grid grid-cols-1 max-w-3xl">
           {/* Bizum */}
           <div className="flex flex-col rounded-2xl border border-white/25 bg-white/10 p-6 sm:p-8">
             <div className="flex items-center gap-3 mb-3">
