@@ -13,7 +13,7 @@ export function ImprovementsTeaser() {
   return (
     <section
       id="obras"
-      className="py-16 md:py-24 border-t border-[var(--border)] overflow-hidden"
+      className="pt-16 pb-8 md:pt-20 md:pb-10 border-t border-[var(--border)] overflow-hidden"
       style={{ background: 'var(--paper)' }}
       aria-labelledby="obra-real-title"
     >

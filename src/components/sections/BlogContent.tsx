@@ -84,10 +84,10 @@ export function BlogContent() {
   const activeEntry = readingEntryIndex !== null ? entriesWithImages[readingEntryIndex] : null;
 
   return (
-    <div className="py-12 md:py-16">
+    <div className="py-8 md:py-10">
       <div className="container-page">
         {/* Agenda: upcoming charity events */}
-        <section aria-labelledby="agenda-heading" className="mb-12">
+        <section aria-labelledby="agenda-heading" className="mb-8">
           <p
             className="text-xs font-semibold tracking-[0.2em] uppercase mb-1.5 text-[var(--forest)]"
             style={{ fontFamily: 'var(--font-body)' }}
@@ -125,7 +125,7 @@ export function BlogContent() {
         </section>
 
         {/* Category filters */}
-        <div className="flex flex-wrap items-center gap-2 mb-10 pb-4 border-b border-[var(--border)]">
+        <div className="flex flex-wrap items-center gap-2 mb-6 pb-3 border-b border-[var(--border)]">
           {categories.map((cat) => (
             <button
               key={cat.id}
@@ -154,9 +154,9 @@ export function BlogContent() {
               }
             }}
             aria-label={`${filteredEntries[0].title} — ${j.readLatest}`}
-            className="mb-14 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--paper)]/50 card-interactive cursor-pointer group grid grid-cols-1 lg:grid-cols-12 gap-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--forest)] focus-visible:ring-offset-2"
+            className="mb-8 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--paper)]/50 card-interactive cursor-pointer group grid grid-cols-1 lg:grid-cols-12 gap-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--forest)] focus-visible:ring-offset-2"
           >
-            <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto min-h-[300px] lg:min-h-[420px] overflow-hidden">
+            <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto min-h-[240px] lg:min-h-[340px] overflow-hidden">
               <Image
                 src={filteredEntries[0].image}
                 alt={filteredEntries[0].title}
@@ -203,7 +203,7 @@ export function BlogContent() {
         )}
 
         {/* Stories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {(selectedCategory === 'all' ? filteredEntries.slice(1) : filteredEntries).map((entry) => (
             <article
               key={entry.id}

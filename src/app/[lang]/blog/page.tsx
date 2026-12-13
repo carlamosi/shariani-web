@@ -113,7 +113,7 @@ export default async function BlogPage({
       <main>
         {/* Editorial Page Header */}
         <section
-          className="pt-32 pb-14 md:pt-40 md:pb-16 border-b border-[var(--border)]"
+          className="pt-28 pb-8 md:pt-32 md:pb-10 border-b border-[var(--border)]"
           style={{ background: 'var(--ivory)' }}
         >
           <div className="container-page max-w-4xl">

@@ -127,12 +127,12 @@ export function Impact() {
     <section
       ref={sectionRef}
       id="impacto"
-      className="py-16 md:py-24 bg-[var(--paper)] text-[var(--ink)] border-t border-[var(--border)] overflow-hidden"
+      className="pt-10 pb-16 md:pt-12 md:pb-20 bg-[var(--paper)] text-[var(--ink)] border-t border-[var(--border)] overflow-hidden"
       aria-labelledby="impacto-heading"
     >
       <div className="container-page max-w-3xl">
         {/* Section header */}
-        <div className="max-w-2xl mb-12 md:mb-16">
+        <div className="max-w-2xl mb-8 md:mb-10">
           <p className="section-label mb-3" style={{ color: 'var(--forest)' }}>
             {impact.sectionLabel}
           </p>
