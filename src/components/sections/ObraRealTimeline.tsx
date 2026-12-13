@@ -228,9 +228,10 @@ function StepItem({ label, action }: { label: string; action: string }) {
    VideoLightbox — accessible modal with focus trap, Esc close,
    backdrop close, return focus
    ───────────────────────────────────────────────────────────── */
+const LABDOO_VIDEO = '/videos/labdoo-shariani.mp4';
+
 const VIDEO_SRC: Record<string, string> = {
   '2026': 'https://www.youtube-nocookie.com/embed/9G5SYwl5JeU?autoplay=1&rel=0',
-  '2027': '/videos/labdoo-shariani.mp4',
 };
 
 function VideoLightbox({
@@ -528,6 +529,17 @@ function YearRow({
                 : 'border-[var(--border)] bg-[var(--paper)] shadow-sm'
             } group`}
           >
+            {data.year === '2027' ? (
+              <video
+                src={LABDOO_VIDEO}
+                poster={LABDOO_VIDEO.replace('.mp4', '-poster.jpg')}
+                aria-label={data.caption}
+                controls
+                playsInline
+                preload="none"
+                className="absolute inset-0 w-full h-full object-cover bg-black"
+              />
+            ) : (
             <div className="w-full h-full relative overflow-hidden">
               <Image
                 src={photo.img.src}
@@ -541,12 +553,15 @@ function YearRow({
                 className="photo-img object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.025]"
               />
             </div>
-            {/* Documentary caption */}
+            )}
+            {/* Documentary caption (not over the video controls) */}
+            {data.year !== '2027' && (
             <figcaption className="photo-caption absolute bottom-0 inset-x-0 p-3 sm:p-3.5 bg-gradient-to-t from-black/80 via-black/40 to-transparent text-white text-xs leading-snug">
               <span className="font-medium text-[11.5px] sm:text-xs text-white/95 block drop-shadow-sm">
                 {data.caption || photo.img.alt}
               </span>
             </figcaption>
+            )}
           </figure>
         </div>
       </div>
