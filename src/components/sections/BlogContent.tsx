@@ -86,6 +86,44 @@ export function BlogContent() {
   return (
     <div className="py-12 md:py-16">
       <div className="container-page">
+        {/* Agenda: upcoming charity events */}
+        <section aria-labelledby="agenda-heading" className="mb-12">
+          <p
+            className="text-xs font-semibold tracking-[0.2em] uppercase mb-1.5 text-[var(--forest)]"
+            style={{ fontFamily: 'var(--font-body)' }}
+          >
+            {j.agenda.label}
+          </p>
+          <h2
+            id="agenda-heading"
+            className="text-2xl sm:text-3xl text-[var(--ink)] font-normal mb-5"
+            style={{ fontFamily: 'var(--font-editorial)' }}
+          >
+            {j.agenda.heading}
+          </h2>
+          <ol className="grid grid-cols-1 sm:grid-cols-2 gap-4 list-none p-0">
+            {j.agenda.items.map((ev) => (
+              <li
+                key={ev.title}
+                className="flex items-center gap-5 rounded-2xl border border-[var(--border)] bg-[var(--paper)]/60 p-5"
+              >
+                <div className="shrink-0 min-w-[84px] rounded-xl bg-[var(--forest)] text-white text-center px-3 py-2.5">
+                  <span className="block text-2xl leading-none font-semibold tabular-nums" style={{ fontFamily: 'var(--font-editorial)' }}>
+                    {ev.day}
+                  </span>
+                  <span className="block text-[11px] uppercase tracking-wider mt-1 opacity-90">{ev.month}</span>
+                </div>
+                <h3
+                  className="text-lg sm:text-xl text-[var(--ink)] font-normal leading-snug"
+                  style={{ fontFamily: 'var(--font-editorial)' }}
+                >
+                  {ev.title}
+                </h3>
+              </li>
+            ))}
+          </ol>
+        </section>
+
         {/* Category filters */}
         <div className="flex flex-wrap items-center gap-2 mb-10 pb-4 border-b border-[var(--border)]">
           {categories.map((cat) => (

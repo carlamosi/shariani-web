@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Mail, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { useLang } from '@/context/LangContext';
 import type { Lang } from '@/data/translations';
 import { LOCALES } from '@/lib/site';
@@ -204,24 +204,6 @@ export function Footer() {
               {f.contactCol}
             </h3>
             <div className="flex flex-col gap-3.5">
-              {/* Email */}
-              <div className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 mt-0.5 shrink-0 opacity-70" aria-hidden="true" />
-                <a
-                  href={`mailto:${f.email}`}
-                  className="text-[13px] no-underline transition-colors break-all"
-                  style={{ color: 'rgba(250,248,244,0.6)', fontFamily: 'var(--font-body)' }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.color = '#fff';
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.color = 'rgba(250,248,244,0.6)';
-                  }}
-                >
-                  {f.email}
-                </a>
-              </div>
-
               {/* Location */}
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 mt-0.5 shrink-0 opacity-70" aria-hidden="true" />

@@ -14,7 +14,6 @@ export function GET() {
 - **School of origin:** La Vall — Ctra. Sabadell a Bellaterra, km 4,6 — 08205 Sabadell (Barcelona), Spain
 - **Partner school:** Shariani Primary School, Kilifi County, Kenya
 - **Active since:** 2023 (first field expedition June 2024)
-- **Contact:** shariani@la-vall.org
 - **Not a legally constituted NGO** — a student volunteering programme run by an educational institution.
 
 ## Completed works

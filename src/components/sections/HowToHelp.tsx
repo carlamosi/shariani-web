@@ -28,7 +28,7 @@ export function HowToHelp() {
         backgroundImage:
           'radial-gradient(ellipse at 35% 20%, #1f7de8 0%, #186ed7 52%, #1158b0 100%)',
       }}
-      className="relative w-full py-12 sm:py-16 lg:py-20 text-white overflow-hidden"
+      className="relative w-full py-10 sm:py-12 lg:py-14 text-white overflow-hidden"
       aria-labelledby="donar-heading"
     >
       {/* Sutil textura táctil imperceptible (elimina sensación de plástico plano sin ser glossy) */}
@@ -47,7 +47,7 @@ export function HowToHelp() {
 
       <div className="relative z-10 container-page max-w-6xl mx-auto px-6 sm:px-10 lg:px-12">
         {/* ── Encabezado superior ──────────────────────────────────────────── */}
-        <div className="max-w-3xl mb-8 sm:mb-10 lg:mb-12">
+        <div className="max-w-3xl mb-6 sm:mb-7 lg:mb-8">
           <div className="flex items-center gap-3 mb-2.5 sm:mb-3">
             <span
               className="text-xs sm:text-[13px] font-semibold tracking-[0.25em] text-white/90 uppercase"
@@ -78,13 +78,12 @@ export function HowToHelp() {
         </div>
 
         {/* ── Petición principal: Bizum ─────────────────── */}
-        <div className="grid grid-cols-1 max-w-3xl">
-          {/* Bizum */}
-          <div className="flex flex-col rounded-2xl border border-white/25 bg-white/10 p-6 sm:p-8">
-            <div className="flex items-center gap-3 mb-3">
+        <div className="rounded-2xl border border-white/25 bg-white/10 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-8 items-center">
+          <div>
+            <div className="flex items-center gap-3 mb-2">
               <svg
-                width="24"
-                height="24"
+                width="22"
+                height="22"
                 viewBox="0 0 24 24"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -92,15 +91,7 @@ export function HowToHelp() {
                 aria-hidden="true"
               >
                 <circle cx="6.5" cy="7" r="2.2" fill="currentColor" />
-                <rect
-                  x="10.8"
-                  y="2.5"
-                  width="3.2"
-                  height="19"
-                  rx="1.6"
-                  transform="rotate(28 12.4 12)"
-                  fill="currentColor"
-                />
+                <rect x="10.8" y="2.5" width="3.2" height="19" rx="1.6" transform="rotate(28 12.4 12)" fill="currentColor" />
                 <circle cx="17.5" cy="17" r="2.2" fill="currentColor" />
               </svg>
               <h3
@@ -110,21 +101,28 @@ export function HowToHelp() {
                 {d.bizumTitle || 'Bizum'}
               </h3>
             </div>
-
             <p
-              className="text-sm sm:text-base text-white/85 leading-relaxed mb-6 text-pretty"
+              className="text-sm sm:text-base text-white/85 leading-relaxed mb-3 text-pretty"
               style={{ fontFamily: 'var(--font-body)' }}
             >
               {d.bizumExplanation}
             </p>
+            <p
+              className="text-sm font-semibold text-white"
+              style={{ fontFamily: 'var(--font-body)' }}
+            >
+              {d.taxLine}
+            </p>
+          </div>
 
+          <div className="lg:border-l lg:border-white/20 lg:pl-8">
             <span
               className="text-[11px] font-semibold tracking-[0.2em] text-white/70 uppercase block mb-1"
               style={{ fontFamily: 'var(--font-body)' }}
             >
               {d.bizumCodeLabel}
             </span>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 mb-4">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-2">
               <span
                 className="text-5xl sm:text-6xl font-normal tracking-tight text-white select-all leading-none tabular-nums"
                 style={{ fontFamily: 'var(--font-editorial)' }}
@@ -139,35 +137,29 @@ export function HowToHelp() {
             </div>
             {d.bizumBankNotice && (
               <p
-                className="text-xs text-white/80 leading-relaxed mb-5"
+                className="text-xs text-white/80 leading-relaxed"
                 style={{ fontFamily: 'var(--font-body)' }}
               >
                 {d.bizumBankNotice}
               </p>
             )}
-            <p
-              className="mt-auto pt-4 border-t border-white/20 text-sm sm:text-base font-semibold text-white"
-              style={{ fontFamily: 'var(--font-body)' }}
-            >
-              {d.taxLine}
-            </p>
           </div>
         </div>
 
         {/* ── Otras formas: iHelp, Teaming, empresas ───────────────────────── */}
         <h3
-          className="text-xl sm:text-2xl font-normal text-white mt-10 sm:mt-12 mb-4"
+          className="text-xl sm:text-2xl font-normal text-white mt-7 sm:mt-8 mb-3"
           style={{ fontFamily: 'var(--font-editorial)' }}
         >
           {d.otherWaysTitle}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {[
-            { Icon: Heart, title: d.ihelpTitle, desc: d.ihelpDesc, href: ihelpUrl, cta: d.ihelpLink, ext: true },
             { Icon: Users, title: d.teamingTitle, desc: d.teamingExplanation, href: teamingUrl, cta: d.teamingButton, ext: true },
+            { Icon: Heart, title: d.ihelpTitle, desc: d.ihelpDesc, href: ihelpUrl, cta: d.ihelpLink, ext: true },
             { Icon: Building2, title: d.companiesTitle, desc: d.companiesDesc, href: '#contacto', cta: d.companiesCta, ext: false },
           ].map(({ Icon, title, desc, href, cta, ext }) => (
-            <div key={title} className="flex flex-col rounded-2xl border border-white/25 bg-white/10 p-5">
+            <div key={title} className="flex flex-col rounded-2xl border border-white/25 bg-white/10 p-4">
               <div className="flex items-center gap-3 mb-2">
                 <Icon size={20} strokeWidth={1.8} className="text-white shrink-0" aria-hidden="true" />
                 <h4
@@ -178,7 +170,7 @@ export function HowToHelp() {
                 </h4>
               </div>
               <p
-                className="text-xs sm:text-sm text-white/85 leading-relaxed mb-4 text-pretty"
+                className="text-xs sm:text-sm text-white/85 leading-relaxed mb-3 text-pretty"
                 style={{ fontFamily: 'var(--font-body)' }}
               >
                 {desc}

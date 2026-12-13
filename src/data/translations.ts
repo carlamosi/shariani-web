@@ -330,6 +330,7 @@ export const t = {
     /* ── Journal / Blog ── */
     journal: {
       sectionLabel: 'Diari des del terreny',
+      agenda: { label: 'Agenda', heading: 'Propers esdeveniments solidaris', items: [{ day: '15 i 18', month: 'Desembre 2026', title: 'Mercat Solidari' },{ day: '14', month: 'Març 2027', title: 'Pàdel Solidari' }] },
       heading: 'El projecte viscut des de dins.',
       body: 'Històries de convivència, veus de les alumnes de 2n de Batxillerat, el progrés de les obres i el vincle que continua creixent amb la comunitat de Shariani.',
       readLatest: 'Llegir darrera crònica',
@@ -529,7 +530,6 @@ export const t = {
       navCol: 'Navega',
       colaboraCol: 'Col·labora',
       contactCol: 'Contacte',
-      email: 'shariani@la-vall.org',
       addressSchool: 'Institució La Vall',
       addressStreet: 'Ctra. Sabadell a Bellaterra, km 4,6',
       addressCity: '08205 Sabadell (Barcelona)',
@@ -879,6 +879,7 @@ export const t = {
     /* ── Journal / Blog ── */
     journal: {
       sectionLabel: 'Diario desde el terreno',
+      agenda: { label: 'Agenda', heading: 'Próximos eventos solidarios', items: [{ day: '15 y 18', month: 'Diciembre 2026', title: 'Mercado Solidario' },{ day: '14', month: 'Marzo 2027', title: 'Pádel Solidario' }] },
       heading: 'El proyecto vivido desde dentro.',
       body: 'Historias de convivencia, voces de las alumnas de 2.º de Bachillerato, el progreso de las obras y el vínculo que continúa creciendo con la comunidad de Shariani.',
       readLatest: 'Leer última crónica',
@@ -1074,7 +1075,6 @@ export const t = {
       navCol: 'Navega',
       colaboraCol: 'Colabora',
       contactCol: 'Contacto',
-      email: 'shariani@la-vall.org',
       addressSchool: 'Institució La Vall',
       addressStreet: 'Ctra. Sabadell a Bellaterra, km 4,6',
       addressCity: '08205 Sabadell (Barcelona)',
@@ -1424,6 +1424,7 @@ export const t = {
     /* ── Journal / Blog ── */
     journal: {
       sectionLabel: 'Field diary',
+      agenda: { label: 'Agenda', heading: 'Upcoming charity events', items: [{ day: '15 & 18', month: 'December 2026', title: 'Solidarity Market' },{ day: '14', month: 'March 2027', title: 'Charity Padel Tournament' }] },
       heading: 'The project lived from within.',
       body: 'Stories of mutual growth, the voices of Year 13 students, on-site construction updates and the enduring connection with the Shariani community.',
       readLatest: 'Read latest story',
@@ -1619,7 +1620,6 @@ export const t = {
       navCol: 'Navigate',
       colaboraCol: 'Get involved',
       contactCol: 'Contact',
-      email: 'shariani@la-vall.org',
       addressSchool: 'Institució La Vall',
       addressStreet: 'Ctra. Sabadell a Bellaterra, km 4,6',
       addressCity: '08205 Sabadell (Barcelona)',

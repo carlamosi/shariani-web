@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Mail, MapPin, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { MapPin, Send, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
 import { useLang } from '@/context/LangContext';
 
 const MAPS_URL =
@@ -35,7 +35,6 @@ const escapeHtml = (v: string) =>
 export function Contact() {
   const { tr } = useLang();
   const c = tr.contact;
-  const contactEmail = tr.footer.email || 'shariani@la-vall.org';
 
   // Form states
   const [name, setName] = useState('');
@@ -154,24 +153,6 @@ export function Contact() {
             </div>
 
             <div className="space-y-4 pt-4 border-t border-[var(--border)]">
-              {/* Direct Email */}
-              <div className="flex items-start gap-3.5">
-                <div className="w-9 h-9 rounded-full bg-[var(--forest)]/10 text-[var(--forest)] flex items-center justify-center shrink-0 mt-0.5">
-                  <Mail size={16} strokeWidth={2} aria-hidden="true" />
-                </div>
-                <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ink-muted)] block">
-                    {c.emailLabel || 'Correo de coordinación'}
-                  </span>
-                  <a
-                    href={`mailto:${contactEmail}`}
-                    className="text-sm sm:text-base font-semibold text-[var(--forest)] hover:underline underline-offset-2 break-all"
-                  >
-                    {contactEmail}
-                  </a>
-                </div>
-              </div>
-
               {/* Physical Location */}
               <div className="flex items-start gap-3.5">
                 <div className="w-9 h-9 rounded-full bg-[var(--forest)]/10 text-[var(--forest)] flex items-center justify-center shrink-0 mt-0.5">

@@ -57,7 +57,6 @@ const ORG_NODE = {
     postalCode: '08205',
     addressCountry: 'ES',
   },
-  email: 'shariani@la-vall.org',
   sameAs: [
     'https://www.teaming.net/unaescuela-milesdesuenosenkenia',
     'https://www.instagram.com/amara.la_vall/',

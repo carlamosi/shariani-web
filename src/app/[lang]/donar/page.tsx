@@ -540,7 +540,7 @@ export default async function DonarPage({
                 </p>
               </div>
               <a
-                href="mailto:shariani@la-vall.org?subject=Colaboraci%C3%B3n%20empresa%20Shariani"
+                href={`/${locale}#contacto`}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition-all bg-[var(--forest)] text-white hover:bg-[var(--forest-dark)] shrink-0"
                 style={{ fontFamily: 'var(--font-body)' }}
               >
