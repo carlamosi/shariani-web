@@ -690,14 +690,6 @@ export function ObraRealTimeline() {
       `}</style>
 
       <div className="container-page">
-        {/* 1. Eyebrow */}
-        <p
-          className="text-xs sm:text-[13px] font-semibold tracking-[0.2em] text-[var(--forest)] uppercase mb-3"
-          style={{ fontFamily: 'var(--font-body)' }}
-        >
-          {content.eyebrow}
-        </p>
-
         {/* 2. Single H1 */}
         <h1
           className="text-[var(--ink)] mb-4 sm:mb-5"
