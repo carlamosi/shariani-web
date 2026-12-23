@@ -20,9 +20,9 @@ export function GET() {
 
 | Year | Work |
 |------|------|
-| 2024 | Painting and refurbishment of primary classrooms |
-| 2025 | Handcrafted school desks & chairs; perimeter security fence |
-| 2026 | Roof repairs, educational murals, oral hygiene workshops, 300 school skirts, school entrance renovation, staff room refurbishment |
+| 2024 | Handcrafted school desks, tables & chairs; perimeter security fence |
+| 2025 | Roof repairs, classroom painting, educational murals, oral hygiene workshops |
+| 2026 | 300 school skirts, school entrance renovation and mural, staff room refurbishment |
 | 2027 | Solar power system and technology classroom (planned) |
 
 ## Pages

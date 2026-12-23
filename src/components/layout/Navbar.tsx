@@ -191,11 +191,19 @@ export function Navbar() {
       if (e.key === 'Escape') {
         setMenuOpen(false);
         setLangOpen(false);
-        menuButtonRef.current?.focus();
+        if (menuOpen) menuButtonRef.current?.focus();
       }
     };
     document.addEventListener('keydown', handleKey);
     return () => document.removeEventListener('keydown', handleKey);
+  }, [menuOpen]);
+
+  // ── Close the mobile menu when rotating/resizing to the desktop layout ─────
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const close = () => setMenuOpen(false);
+    desktop.addEventListener('change', close);
+    return () => desktop.removeEventListener('change', close);
   }, []);
 
   // ── Body scroll lock on mobile menu ────────────────────────────────────────
@@ -229,7 +237,7 @@ export function Navbar() {
           : 'h-16 bg-gradient-to-b from-black/60 via-black/20 to-transparent backdrop-blur-[2px] border-b border-white/[0.08]'
       }`}
     >
-      <div className="container-page h-full flex items-center justify-between gap-4">
+      <div className="container-page h-full flex items-center justify-between gap-2 lg:gap-4">
         {/* Wordmark */}
         <Link
           href={`/${currentLocale}`}
@@ -271,7 +279,7 @@ export function Navbar() {
         {/* Desktop Nav: in-page anchors with 250ms sliding underline */}
         <nav
           ref={navContainerRef}
-          className="hidden md:flex items-center gap-1 relative py-1"
+          className="hidden lg:flex items-center gap-1 relative py-1"
           aria-label={tr.nav.mainNavAria}
         >
           {navItems.map((link, idx) => {
@@ -317,7 +325,7 @@ export function Navbar() {
         </nav>
 
         {/* Right Controls: Desktop */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           {/* Language selector dropdown */}
           <div ref={desktopLangRef} className="relative">
             <button
@@ -400,9 +408,9 @@ export function Navbar() {
         </div>
 
         {/* Mobile controls: "Donar" button stays visible outside the menu */}
-        <div className="md:hidden flex items-center gap-2">
-          {/* Mobile language toggle */}
-          <div ref={mobileLangRef} className="relative">
+        <div className="lg:hidden flex items-center gap-1 sm:gap-2">
+          {/* Mobile language toggle (on very narrow phones it lives only inside the menu) */}
+          <div ref={mobileLangRef} className="relative hidden min-[380px]:block">
             <button
               onClick={() => setLangOpen(!langOpen)}
               className={`flex items-center gap-1.5 px-3 py-2 min-h-[44px] min-w-[44px] rounded-full border text-[0.75rem] font-semibold transition-all duration-200 cursor-pointer ${
@@ -410,6 +418,7 @@ export function Navbar() {
                   ? 'text-[var(--ink-muted)] border-[var(--border)] bg-white/70'
                   : 'text-white/90 border-white/30 bg-white/10 backdrop-blur-md'
               }`}
+              aria-expanded={langOpen}
               aria-label={tr.nav.langLabel(lang)}
             >
               <Globe size={13} strokeWidth={1.5} />
@@ -473,7 +482,7 @@ export function Navbar() {
         <div
           id="mobile-menu"
           ref={mobileMenuRef}
-          className="md:hidden fixed inset-0 top-14 bg-[var(--ivory)] z-40 flex flex-col justify-between"
+          className="lg:hidden fixed inset-0 top-14 bg-[var(--ivory)] z-40 flex flex-col justify-between"
           role="dialog"
           aria-modal="true"
           aria-label={tr.nav.navMenuAria}
@@ -496,7 +505,7 @@ export function Navbar() {
           </nav>
 
           {/* Bottom language options */}
-          <div className="p-6 border-t border-[var(--border)] bg-[var(--paper)] flex items-center justify-between">
+          <div className="p-6 border-t border-[var(--border)] bg-[var(--paper)] flex items-center justify-between gap-4">
             <span className="text-xs font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
               {tr.nav.langLabel(lang)}
             </span>
@@ -511,7 +520,7 @@ export function Navbar() {
                     setLang(l.code);
                     setMenuOpen(false);
                   }}
-                  className={`text-xs px-3 py-1.5 rounded-lg border transition-colors font-semibold ${
+                  className={`inline-flex items-center justify-center min-h-[44px] min-w-[44px] text-xs px-3 rounded-lg border transition-colors font-semibold ${
                     lang === l.code
                       ? 'bg-[var(--forest)] text-white border-[var(--forest)]'
                       : 'text-[var(--ink-muted)] border-[var(--border)] bg-white hover:border-[var(--forest)]'

@@ -7,6 +7,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { CopyBizumButton } from '@/components/ui/CopyBizumButton';
+import { DONATION_CONFIG } from '@/data/donationConfig';
 import {
   Heart,
   ExternalLink,
@@ -30,6 +31,8 @@ interface PageCopy {
   lead: string;
   homeCrumb: string;
   pageCrumb: string;
+  directChannel: string;
+  officialCrowdfunding: string;
   bizumHeading: string;
   bizumCodeLabel: string;
   bizumConceptLabel: string;
@@ -66,6 +69,8 @@ const COPY: Record<Locale, PageCopy> = {
       'Puedes colaborar y donar al proyecto Shariani La Vall a través de tres vías oficiales: mediante Bizum solidario con el código 03367 (seleccionando "Donar a ONG" o "Causa solidaria" con el concepto "La Vall x Shariani"), suscribiéndote a Teaming por solo 1 € al mes, o realizando una aportación en la plataforma iHelp. El 100% de los fondos se destina directamente a las obras y materiales de Shariani Primary School en Kilifi, Kenia.',
     homeCrumb: 'Inicio',
     pageCrumb: 'Cómo donar',
+    directChannel: 'Canal directo',
+    officialCrowdfunding: 'Crowdfunding oficial',
     bizumHeading: '1. Bizum solidario (Rápido y sin comisiones)',
     bizumCodeLabel: 'Código Bizum solidario',
     bizumConceptLabel: 'Concepto obligatorio:',
@@ -126,6 +131,8 @@ const COPY: Record<Locale, PageCopy> = {
       'Pots col·laborar i donar al projecte Shariani La Vall a través de tres vies oficials: mitjançant Bizum solidari amb el codi 03367 (seleccionant "Donar a ONG" o "Causa solidària" amb el concepte "La Vall x Shariani"), unint-te a Teaming per només 1 € al mes, o fent una aportació a la plataforma iHelp. El 100% dels fons es destina directament a les obres i materials de Shariani Primary School a Kilifi, Kenya.',
     homeCrumb: 'Inici',
     pageCrumb: 'Com donar',
+    directChannel: 'Canal directe',
+    officialCrowdfunding: 'Crowdfunding oficial',
     bizumHeading: '1. Bizum solidari (Ràpid i sense comissions)',
     bizumCodeLabel: 'Codi Bizum solidari',
     bizumConceptLabel: 'Concepte obligatori:',
@@ -186,6 +193,8 @@ const COPY: Record<Locale, PageCopy> = {
       'You can support and donate to the Shariani La Vall project through three official avenues: via solidarity Bizum using code 03367 (selecting "Donate to NGO" with reference "La Vall x Shariani"), by joining our Teaming group for just €1 a month, or through the iHelp platform. 100% of all funds raised go directly toward school facilities and materials for Shariani Primary School in Kilifi, Kenya.',
     homeCrumb: 'Home',
     pageCrumb: 'How to donate',
+    directChannel: 'Direct channel',
+    officialCrowdfunding: 'Official crowdfunding',
     bizumHeading: '1. Solidarity Bizum (Fast and fee-free)',
     bizumCodeLabel: 'Solidarity Bizum code',
     bizumConceptLabel: 'Required reference:',
@@ -330,7 +339,7 @@ export default async function DonarPage({
           <div className="container-page max-w-4xl space-y-16">
             {/* 1. Bizum Card */}
             <div
-              className="p-8 sm:p-10 rounded-3xl border border-[var(--border)]"
+              className="p-5 sm:p-10 rounded-3xl border border-[var(--border)]"
               style={{ background: 'var(--forest-dark)', color: 'var(--ivory)' }}
             >
               <div className="flex items-center gap-2 mb-3 text-white/80">
@@ -339,7 +348,7 @@ export default async function DonarPage({
                   className="text-xs font-semibold uppercase tracking-wider"
                   style={{ fontFamily: 'var(--font-body)' }}
                 >
-                  Canal directo
+                  {copy.directChannel}
                 </span>
               </div>
 
@@ -350,7 +359,7 @@ export default async function DonarPage({
                 {copy.bizumHeading}
               </h2>
 
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-6 rounded-2xl bg-white/10 border border-white/20 mb-8">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-5 sm:p-6 rounded-2xl bg-white/10 border border-white/20">
                 <div>
                   <span className="text-xs text-white/70 uppercase tracking-wider block mb-1">
                     {copy.bizumCodeLabel}
@@ -426,10 +435,10 @@ export default async function DonarPage({
               >
                 <div>
                   <span
-                    className="text-xs font-bold uppercase tracking-wider text-[var(--terracotta)] block mb-2"
+                    className="text-xs font-bold uppercase tracking-wider text-[var(--forest)] block mb-2"
                     style={{ fontFamily: 'var(--font-body)' }}
                   >
-                    Crowdfunding oficial
+                    {copy.officialCrowdfunding}
                   </span>
                   <h2
                     className="text-2xl font-normal text-[var(--ink)] mb-4"
@@ -445,7 +454,7 @@ export default async function DonarPage({
                   </p>
                 </div>
                 <a
-                  href="https://www.ihelp.org.es"
+                  href={DONATION_CONFIG.ihelpUrl ?? 'https://www.ihelp.org.es'}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-full text-sm font-semibold transition-all bg-white border border-[var(--border)] text-[var(--ink)] hover:bg-[var(--paper)]"
@@ -499,7 +508,7 @@ export default async function DonarPage({
                     className="p-6 rounded-2xl border border-[var(--border)] bg-white"
                   >
                     <div className="flex items-center gap-2 mb-2 text-[var(--forest)]">
-                      <CheckCircle2 className="w-5 h-5" />
+                      <CheckCircle2 className="w-5 h-5 shrink-0" />
                       <h3
                         className="text-base sm:text-lg font-semibold text-[var(--ink)]"
                         style={{ fontFamily: 'var(--font-body)' }}
@@ -524,7 +533,7 @@ export default async function DonarPage({
             >
               <div className="max-w-xl">
                 <div className="flex items-center gap-2 mb-2 text-[var(--forest)]">
-                  <Building2 className="w-5 h-5" />
+                  <Building2 className="w-5 h-5 shrink-0" />
                   <h2
                     className="text-xl font-normal text-[var(--ink)]"
                     style={{ fontFamily: 'var(--font-editorial)' }}

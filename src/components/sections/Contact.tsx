@@ -182,7 +182,7 @@ export function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram @amara.la_vall"
-                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[var(--border)] bg-white text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--forest)] hover:border-[var(--forest)] transition-all shadow-xs"
+                  className="inline-flex items-center gap-2 px-3.5 min-h-[44px] rounded-full border border-[var(--border)] bg-white text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--forest)] hover:border-[var(--forest)] transition-all shadow-xs"
                 >
                   <IconInstagram />
                   <span>@amara.la_vall</span>
@@ -237,11 +237,12 @@ export function Contact() {
                     <input
                       id="contact-name"
                       type="text"
+                      autoComplete="name"
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder={c.placeholderName || 'Ej. María García'}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-sm text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--forest)] transition-all"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-base text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--forest)] transition-all"
                     />
                   </div>
 
@@ -256,11 +257,12 @@ export function Contact() {
                     <input
                       id="contact-email"
                       type="email"
+                      autoComplete="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={c.placeholderEmail || 'tu@email.com'}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-sm text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--forest)] transition-all"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-base text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--forest)] transition-all"
                     />
                   </div>
                 </div>
@@ -277,10 +279,11 @@ export function Contact() {
                     <input
                       id="contact-org"
                       type="text"
+                      autoComplete="organization"
                       value={organization}
                       onChange={(e) => setOrganization(e.target.value)}
                       placeholder={c.placeholderOrg || 'Empresa, fundación, AMPA...'}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-sm text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--forest)] transition-all"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-base text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--forest)] transition-all"
                     />
                   </div>
 
@@ -295,10 +298,11 @@ export function Contact() {
                     <input
                       id="contact-phone"
                       type="tel"
+                      autoComplete="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder={c.placeholderPhone || '+34 600 000 000'}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-sm text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--forest)] transition-all"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-base text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--forest)] transition-all"
                     />
                   </div>
                 </div>
@@ -334,7 +338,7 @@ export function Contact() {
                       c.placeholderMessage ||
                       'Cuéntanos con detalle cómo te gustaría colaborar, qué materiales deseas donar o cualquier duda sobre el proyecto...'
                     }
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-sm text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--forest)] transition-all resize-y"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-white text-base text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--forest)] transition-all resize-y"
                   />
                 </div>
 
@@ -346,7 +350,7 @@ export function Contact() {
                     required
                     checked={privacyAgreed}
                     onChange={(e) => setPrivacyAgreed(e.target.checked)}
-                    className="mt-1 w-4 h-4 rounded text-[var(--forest)] focus:ring-[var(--forest)] border-[var(--border)] cursor-pointer"
+                    className="mt-0.5 w-5 h-5 shrink-0 rounded text-[var(--forest)] focus:ring-[var(--forest)] border-[var(--border)] cursor-pointer"
                   />
                   <label
                     htmlFor="contact-privacy"

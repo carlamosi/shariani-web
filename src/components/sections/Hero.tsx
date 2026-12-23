@@ -162,7 +162,7 @@ export function Hero() {
               className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full font-medium text-xs sm:text-sm text-white/90 bg-white/10 hover:bg-white/20 hover:text-white border border-white/20 hover:border-white/40 backdrop-blur-md transition-all duration-300 group cursor-pointer"
             >
               <Heart size={14} strokeWidth={2} className="text-white/80 group-hover:scale-110 transition-transform" aria-hidden="true" />
-              <span>Teaming · 1 € / mes</span>
+              <span>Teaming · {tr.donar.teamingTag}</span>
             </a>
           </div>
         </div>

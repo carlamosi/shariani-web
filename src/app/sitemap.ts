@@ -5,12 +5,12 @@ import { SITE_URL, LOCALES, DEFAULT_LOCALE } from '@/lib/site';
 // Where no real content date exists, lastModified is omitted.
 // Do NOT use new Date().
 const STATIC_ROUTES: Array<{ path: string; lastModified?: string }> = [
-  { path: '',                    lastModified: '2026-10-28' }, // home: latest content update (Bizum / teaser / testimonials)
+  { path: '',                    lastModified: '2026-12-23' }, // home: latest content update
   { path: 'que-es-shariani',     lastModified: '2026-10-28' }, // about project & school
   { path: 'voluntariado-kenya',  lastModified: '2026-10-28' }, // June expedition details
-  { path: 'donar',               lastModified: '2026-10-28' }, // donation channels (Bizum, Teaming, iHelp)
-  { path: 'obra-real',           lastModified: '2026-10-24' }, // works timeline: latest content update
-  { path: 'blog',                lastModified: '2026-10-31' }, // blog index: new IX Aventura Familiar chronicle
+  { path: 'donar',               lastModified: '2026-12-23' }, // donation channels (Bizum, Teaming, iHelp)
+  { path: 'obra-real',           lastModified: '2026-12-13' }, // works timeline: 2026 and 2027 rows
+  { path: 'blog',                lastModified: '2026-12-23' }, // blog index: agenda and text fixes
   { path: 'privacidad',          lastModified: '2026-10-31' }, // privacy, legal notice & cookies policy
 ];
 

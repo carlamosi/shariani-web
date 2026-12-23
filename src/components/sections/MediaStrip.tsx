@@ -93,14 +93,16 @@ export function MediaStrip() {
         </p>
       </div>
 
+      {/* pr-* must equal gap-*: the loop shifts by exactly half the track width */}
       <div className="relative w-full overflow-hidden media-mask-fade media-marquee-container">
         <div
-          className="animate-media-marquee flex items-center py-2 gap-14 sm:gap-20 md:gap-24 lg:gap-28 select-none"
+          className="animate-media-marquee flex items-center py-2 gap-14 sm:gap-20 md:gap-24 lg:gap-28 pr-14 sm:pr-20 md:pr-24 lg:pr-28 select-none"
           role="region"
           aria-label={tr.media.heading}
         >
           {repeatedOutlets.map((outlet, index) => {
             const itemKey = `${outlet.id}-${index}`;
+            const isCopy = index >= MEDIA_OUTLETS.length;
 
             const logoImg = (
               <Image
@@ -117,6 +119,8 @@ export function MediaStrip() {
               return (
                 <a
                   key={itemKey}
+                  aria-hidden={isCopy || undefined}
+                  tabIndex={isCopy ? -1 : undefined}
                   href={outlet.url}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -132,6 +136,7 @@ export function MediaStrip() {
             return (
               <div
                 key={itemKey}
+                aria-hidden={isCopy || undefined}
                 className="shrink-0 flex items-center justify-center opacity-80 contrast-[0.98] cursor-default"
                 title={outlet.name}
               >

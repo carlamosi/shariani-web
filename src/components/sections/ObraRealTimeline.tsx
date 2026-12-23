@@ -209,7 +209,7 @@ function StepItem({ label, action }: { label: string; action: string }) {
         aria-hidden="true"
       />
       <p
-        className="text-[10.5px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase text-[var(--forest)] mb-1"
+        className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[var(--forest)] mb-1"
         style={{ fontFamily: 'var(--font-body)' }}
       >
         {label}
@@ -283,17 +283,22 @@ function VideoLightbox({
       onClick={(e) => {
         if (e.target === backdropRef.current) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 transition-opacity duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 landscape:px-16 bg-black/85 transition-opacity duration-200"
     >
-      <div className="relative w-full max-w-4xl bg-black rounded-xl overflow-hidden shadow-2xl animate-lightbox-open">
-        <button
-          ref={closeBtnRef}
-          onClick={onClose}
-          aria-label={closeAriaLabel}
-          className="absolute top-3 right-3 z-10 w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-        >
-          ✕
-        </button>
+      {/* Outside the player so it never covers YouTube's own controls */}
+      <button
+        ref={closeBtnRef}
+        onClick={onClose}
+        aria-label={closeAriaLabel}
+        className="absolute top-3 right-3 z-10 w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+      >
+        ✕
+      </button>
+      {/* Width also capped by height so the 16:9 player fits on landscape phones */}
+      <div
+        className="relative w-full bg-black rounded-xl overflow-hidden shadow-2xl animate-lightbox-open"
+        style={{ maxWidth: 'min(56rem, calc((100dvh - 2rem) * 16 / 9))' }}
+      >
         <div className="relative w-full aspect-video">
           {src.endsWith('.mp4') ? (
             <video
@@ -427,7 +432,7 @@ function YearRow({
             {data.year}
           </span>
           <span
-            className="text-[10.5px] sm:text-[11px] font-semibold tracking-[0.14em] uppercase text-[var(--text-secondary)] mt-1.5 block"
+            className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[var(--text-secondary)] mt-1.5 block"
             style={{ fontFamily: 'var(--font-body)' }}
           >
             {data.tag}

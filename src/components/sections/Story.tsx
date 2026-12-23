@@ -80,12 +80,12 @@ export function Story() {
           <a href="https://www.fundaciomontblanc.org/index.php/es/" target="_blank" rel="noopener noreferrer"
             className="text-[var(--forest)] font-semibold underline underline-offset-4 hover:text-[var(--forest-dark)] transition-colors">
             Fundació Montblanc
-          </a>{' '}
+          </a>
           {ch.bodyMid}{' '}
           <a href="https://volunteersconnect.co.ke/" target="_blank" rel="noopener noreferrer"
             className="text-[var(--forest)] font-semibold underline underline-offset-4 hover:text-[var(--forest-dark)] transition-colors">
             Volunteer Connect Kenya Foundation
-          </a>{' '}
+          </a>
           {ch.bodySuffix}
         </>
       );
@@ -139,7 +139,7 @@ export function Story() {
               {chapter.title}
             </h2>
             <div className="relative -mx-6 w-[calc(100%+3rem)] sm:mx-0 sm:w-full overflow-hidden" style={{ aspectRatio: '16/10' }}>
-              <Image src={images[imageKeys[i]].src} alt={imageAlts[i]} fill className="object-cover" />
+              <Image src={images[imageKeys[i]].src} alt={imageAlts[i]} fill sizes="100vw" className="object-cover" />
             </div>
             <p style={{ fontFamily: 'var(--font-body)' }} className="text-[15px] text-[var(--ink-muted)] leading-relaxed">
               {renderBody(chapter, i)}

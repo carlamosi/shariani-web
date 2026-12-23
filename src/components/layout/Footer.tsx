@@ -18,7 +18,7 @@ function getNavHrefs(locale: string) {
   return [
     `/${locale}/que-es-shariani`,
     `/${locale}/obra-real`,
-    `/${locale}/voluntariado-kenya`,
+    `/${locale}#impacto`,
     `/${locale}/blog`,
   ];
 }
@@ -124,12 +124,12 @@ export function Footer() {
             >
               {f.navCol}
             </h3>
-            <ul className="flex flex-col gap-2.5">
+            <ul className="flex flex-col">
               {f.navLinks.map((link, i) => (
                 <li key={NAV_HREFS[i]}>
                   <Link
                     href={NAV_HREFS[i]}
-                    className="text-[13px] no-underline transition-colors"
+                    className="inline-block py-1.5 text-[13px] no-underline transition-colors"
                     style={{ color: 'rgba(250,248,244,0.6)', fontFamily: 'var(--font-body)' }}
                     onMouseEnter={(e) => {
                       (e.currentTarget as HTMLElement).style.color = '#fff';
@@ -153,7 +153,7 @@ export function Footer() {
             >
               {f.colaboraCol}
             </h3>
-            <ul className="flex flex-col gap-2.5">
+            <ul className="flex flex-col">
               {f.colaboraLinks.map((link, i) => {
                 const item = COLABORA_HREFS[i];
                 return (
@@ -163,7 +163,7 @@ export function Footer() {
                         href={item.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[13px] no-underline transition-colors"
+                        className="inline-block py-1.5 text-[13px] no-underline transition-colors"
                         style={{ color: 'rgba(250,248,244,0.6)', fontFamily: 'var(--font-body)' }}
                         onMouseEnter={(e) => {
                           (e.currentTarget as HTMLElement).style.color = '#fff';
@@ -177,7 +177,7 @@ export function Footer() {
                     ) : (
                       <Link
                         href={item.href}
-                        className="text-[13px] no-underline transition-colors"
+                        className="inline-block py-1.5 text-[13px] no-underline transition-colors"
                         style={{ color: 'rgba(250,248,244,0.6)', fontFamily: 'var(--font-body)' }}
                         onMouseEnter={(e) => {
                           (e.currentTarget as HTMLElement).style.color = '#fff';
@@ -246,7 +246,7 @@ export function Footer() {
                 {item.href.startsWith('/') ? (
                   <Link
                     href={item.href}
-                    className="no-underline transition-colors"
+                    className="inline-block py-1.5 no-underline transition-colors"
                     style={{ color: 'rgba(250,248,244,0.60)' }}
                     onMouseEnter={(e) => {
                       (e.currentTarget as HTMLElement).style.color = '#fff';
@@ -263,7 +263,7 @@ export function Footer() {
                     onClick={(e) => {
                       if (item.href === '#') e.preventDefault();
                     }}
-                    className="no-underline transition-colors"
+                    className="inline-block py-1.5 no-underline transition-colors"
                     style={{ color: 'rgba(250,248,244,0.60)' }}
                     onMouseEnter={(e) => {
                       (e.currentTarget as HTMLElement).style.color = '#fff';

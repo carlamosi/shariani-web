@@ -130,7 +130,7 @@ export function BlogContent() {
             <button
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
+              className={`px-4 py-2 min-h-[40px] rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
                 selectedCategory === cat.id
                   ? 'bg-[var(--forest)] text-white shadow-sm'
                   : 'bg-[var(--paper)] text-[var(--ink-muted)] hover:text-[var(--ink)] hover:bg-[var(--border-light)]'
@@ -156,7 +156,7 @@ export function BlogContent() {
             aria-label={`${filteredEntries[0].title} — ${j.readLatest}`}
             className="mb-8 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--paper)]/50 card-interactive cursor-pointer group grid grid-cols-1 lg:grid-cols-12 gap-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--forest)] focus-visible:ring-offset-2"
           >
-            <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto min-h-[240px] lg:min-h-[340px] overflow-hidden">
+            <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[340px] overflow-hidden">
               <Image
                 src={filteredEntries[0].image}
                 alt={filteredEntries[0].title}
@@ -188,7 +188,7 @@ export function BlogContent() {
                 </p>
               </div>
 
-              <div className="pt-6 border-t border-[var(--border)] flex items-center justify-between">
+              <div className="pt-6 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2 text-xs text-[var(--ink)] font-medium">
                   <User className="w-3.5 h-3.5 text-[var(--forest)]" />
                   <span>{filteredEntries[0].author}</span>
@@ -251,7 +251,7 @@ export function BlogContent() {
                 </div>
               </div>
 
-              <div className="p-6 pt-0 mt-4 flex items-center justify-between text-xs text-[var(--text-secondary)] border-t border-[var(--border-light)]">
+              <div className="px-6 py-4 flex items-center justify-between text-xs text-[var(--text-secondary)] border-t border-[var(--border-light)]">
                 <span className="font-medium text-[var(--ink)]">{entry.author}</span>
                 <span className="text-[var(--forest)] font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -273,7 +273,7 @@ export function BlogContent() {
           }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--ink)]/60 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto"
         >
-          <div className="relative max-w-3xl w-full bg-[var(--ivory)] border border-[var(--border)] rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col">
+          <div className="relative max-w-3xl w-full bg-[var(--ivory)] border border-[var(--border)] rounded-2xl shadow-2xl overflow-hidden my-auto max-h-[90dvh] flex flex-col">
             {/* Modal Header */}
             <div className="p-4 sm:p-6 pb-0 flex justify-between items-center z-10">
               <div className="flex items-center gap-2">
@@ -295,7 +295,7 @@ export function BlogContent() {
             <div className="p-6 sm:p-10 overflow-y-auto">
               <h2
                 style={{ fontFamily: 'var(--font-editorial)' }}
-                className="text-2xl sm:text-3.5xl text-[var(--ink)] font-normal leading-tight mb-4"
+                className="text-2xl sm:text-3xl text-[var(--ink)] font-normal leading-tight mb-4"
               >
                 {activeEntry.title}
               </h2>
@@ -311,6 +311,7 @@ export function BlogContent() {
                   src={activeEntry.image}
                   alt={activeEntry.title}
                   fill
+                  sizes="(max-width: 768px) 100vw, 768px"
                   className="object-cover"
                 />
               </div>

@@ -15,7 +15,7 @@ export default function NotFound() {
         flexDirection: 'column',
         gap: '1.5rem',
         padding: '2rem',
-        fontFamily: 'system-ui, sans-serif',
+        fontFamily: 'var(--font-body)',
         color: '#1a1a1a',
         background: '#faf8f4',
         textAlign: 'center',
@@ -34,9 +34,9 @@ export default function NotFound() {
 
       {/* Links to locale home pages */}
       <nav aria-label="Language home pages" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-        <Link href="/ca" lang="ca" hrefLang="ca" style={{ color: '#2d6a4f' }}>Inici (CA)</Link>
-        <Link href="/es" lang="es" hrefLang="es" style={{ color: '#2d6a4f' }}>Inicio (ES)</Link>
-        <Link href="/en" lang="en" hrefLang="en" style={{ color: '#2d6a4f' }}>Home (EN)</Link>
+        <Link href="/ca" lang="ca" hrefLang="ca" style={{ color: 'var(--forest)' }}>Inici (CA)</Link>
+        <Link href="/es" lang="es" hrefLang="es" style={{ color: 'var(--forest)' }}>Inicio (ES)</Link>
+        <Link href="/en" lang="en" hrefLang="en" style={{ color: 'var(--forest)' }}>Home (EN)</Link>
       </nav>
 
       {/* Utility links */}

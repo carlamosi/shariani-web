@@ -42,19 +42,24 @@ Cuando recibas las fotografías finales reales:
 
 Consulta `public/images/README.md` para el listado completo de imágenes necesarias, tamaños recomendados y consideraciones legales/de salvaguardia.
 
-## 🔗 Integraciones y Tareas Pendientes (TODO)
+## 🔗 Configuración
 
-El sitio está estructurado y listo para producción, pero requiere la inserción de los datos finales por parte de la organización:
+- **Donaciones:** el código Bizum y los enlaces de Teaming e iHelp están en `src/data/donationConfig.ts`.
+- **Variables de entorno en Vercel (Production):**
 
-- **Bizum (Ayuda)**: Actualmente configurado con el código `03367` (Fundació Montblanc). *Requiere confirmación de que este código sigue activo y corresponde a este proyecto.*
-- **Teaming (Ayuda)**: Falta la URL real del grupo de Teaming. Actualizar el atributo `href` en `src/components/sections/HowToHelp.tsx`.
-- **Donaciones (Ayuda/CTA)**: Faltan las URLs de destino para los botones "Donar ahora" y "Donación económica". Actualizar en `Navbar.tsx`, `Hero.tsx`, `CtaBanner.tsx`, etc.
-- **Textos Legales (Footer)**: Faltan las URLs de Política de Privacidad, Aviso Legal y Cookies.
+| Variable | Uso |
+|---|---|
+| `NEXT_PUBLIC_SITE_URL` | `https://www.shariani-lavall.org` |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Envío del formulario por SMTP |
+| `RESEND_API_KEY`, `RESEND_FROM` | Alternativa a SMTP |
+| `CONTACT_RECIPIENT_EMAIL` | Destinatario del formulario |
+
+Sin SMTP ni Resend, el formulario de contacto responde con un error en producción (503).
 
 ## 🎨 Arquitectura y Diseño
 
 - **Framework:** Next.js 15 (App Router).
 - **Estilos:** Tailwind CSS v4 (CSS-first, `@theme` integrado en `globals.css`).
-- **Tipografía:** *Newsreader* para titulares editoriales, *DM Sans* para el cuerpo y componentes.
+- **Tipografía:** *Familjen Grotesk* para titulares, *Manrope* para el cuerpo y componentes.
 - **Componentes:** Totalmente responsivos (mobile-first), accesibles (gestión de `focus-visible`, soporte teclado `Escape` en menú móvil) y respetuosos con las preferencias de reducción de movimiento (`prefers-reduced-motion`).
 - **Arquitectura UI:** Modularizada en `src/components/sections/` y `src/components/layout/`.

@@ -38,7 +38,7 @@ const BLOG_HEADER: Record<Locale, { label: string; h1: string; body: string }> =
   ca: {
     label: 'Cròniques & Testimonis',
     h1: 'El projecte viscut des de dins.',
-    body: "Diari des del terreny, relats de convivència, veus de les nenes de Shariani i l'aprenentatge transformador de les voluntàries de 2n de Batxillerat en cada expedició a Kènia.",
+    body: "Diari des del terreny, relats de convivència, veus de les nenes de Shariani i l'aprenentatge transformador de les voluntàries de 2n de Batxillerat en cada expedició a Kenya.",
   },
   es: {
     label: 'Crónicas & Testimonios',
@@ -77,11 +77,12 @@ export default async function BlogPage({
 
   const langKey = locale.toUpperCase() as 'CA' | 'ES' | 'EN';
   const journalEntries = t[langKey]?.journal?.entries ?? [];
-  const publishedDates = ['2024-07-01', '2024-05-01', '2024-02-01'];
+  // Same order as journal.entries and ENTRY_IMAGES in BlogContent.
+  const publishedDates = ['2026-10-31', '2024-07-01', '2024-05-01'];
   const postImages = [
+    `${SITE_URL}/images/abrazo.JPG`,
     `${SITE_URL}/images/hero-school.jpeg`,
     `${SITE_URL}/images/valla.jpg`,
-    `${SITE_URL}/images/colaborar-ongs.jpg`,
   ];
 
   const posts = journalEntries.map((e, idx) => ({

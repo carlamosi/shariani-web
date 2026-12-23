@@ -439,7 +439,7 @@ export default async function VoluntariadoKenyaPage({
                     style={{ background: 'var(--ivory)' }}
                   >
                     <div className="flex items-center gap-2 mb-2 text-[var(--forest)]">
-                      <CheckCircle2 className="w-5 h-5" />
+                      <CheckCircle2 className="w-5 h-5 shrink-0" />
                       <h3
                         className="text-base sm:text-lg font-semibold text-[var(--ink)]"
                         style={{ fontFamily: 'var(--font-body)' }}

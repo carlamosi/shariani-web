@@ -383,7 +383,7 @@ export default async function QueEsSharianiPage({
                   className="p-6 rounded-2xl border border-[var(--border)]"
                   style={{ background: 'var(--paper)' }}
                 >
-                  <div className="inline-flex p-3 rounded-xl bg-white border border-[var(--border)] text-[var(--terracotta)] mb-4">
+                  <div className="inline-flex p-3 rounded-xl bg-white border border-[var(--border)] text-[var(--forest)] mb-4">
                     <Users className="w-5 h-5" />
                   </div>
                   <h3

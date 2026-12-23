@@ -121,7 +121,6 @@ footer {
 *:focus-visible {
   outline: 2px solid var(--forest);
   outline-offset: 3px;
-  border-radius: 9999px;
 }
 
 /* Smooth scrolling anchor offset for sticky nav */
@@ -634,6 +633,11 @@ input[type="range"]::-webkit-slider-thumb:active {
     width: 100% !important;
     flex-wrap: wrap !important;
     justify-content: center !important;
+    padding-right: 0 !important;
+  }
+
+  .animate-media-marquee > [aria-hidden="true"] {
+    display: none;
   }
 
   .media-mask-fade {
