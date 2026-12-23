@@ -6,7 +6,6 @@ import { notFound } from 'next/navigation';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
-import { CopyBizumButton } from '@/components/ui/CopyBizumButton';
 import { DONATION_CONFIG } from '@/data/donationConfig';
 import {
   Heart,
@@ -37,8 +36,6 @@ interface PageCopy {
   bizumCodeLabel: string;
   bizumConceptLabel: string;
   bizumConceptValue: string;
-  bizumCopy: string;
-  bizumCopied: string;
   bizumStepsTitle: string;
   bizumSteps: string[];
   teamingHeading: string;
@@ -75,8 +72,6 @@ const COPY: Record<Locale, PageCopy> = {
     bizumCodeLabel: 'Código Bizum solidario',
     bizumConceptLabel: 'Concepto obligatorio:',
     bizumConceptValue: 'La Vall x Shariani',
-    bizumCopy: 'Copiar código',
-    bizumCopied: '¡Código 03367 copiado!',
     bizumStepsTitle: 'Cómo donar por Bizum en 3 pasos desde tu app bancaria:',
     bizumSteps: [
       'Abre la aplicación de tu banco y entra en el apartado de Bizum.',
@@ -137,8 +132,6 @@ const COPY: Record<Locale, PageCopy> = {
     bizumCodeLabel: 'Codi Bizum solidari',
     bizumConceptLabel: 'Concepte obligatori:',
     bizumConceptValue: 'La Vall x Shariani',
-    bizumCopy: 'Copiar codi',
-    bizumCopied: 'Codi 03367 copiat!',
     bizumStepsTitle: 'Com donar per Bizum en 3 passos des de la teva app bancària:',
     bizumSteps: [
       'Obre l’aplicació del teu banc i entra a l’apartat de Bizum.',
@@ -199,8 +192,6 @@ const COPY: Record<Locale, PageCopy> = {
     bizumCodeLabel: 'Solidarity Bizum code',
     bizumConceptLabel: 'Required reference:',
     bizumConceptValue: 'La Vall x Shariani',
-    bizumCopy: 'Copy code',
-    bizumCopied: 'Code 03367 copied!',
     bizumStepsTitle: 'How to donate via Bizum in 3 steps from your banking app:',
     bizumSteps: [
       'Open your mobile banking app and navigate to Bizum.',
@@ -359,13 +350,13 @@ export default async function DonarPage({
                 {copy.bizumHeading}
               </h2>
 
-              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 p-5 sm:p-6 rounded-2xl bg-white/10 border border-white/20">
+              <div className="p-5 sm:p-6 rounded-2xl bg-white/10 border border-white/20">
                 <div>
                   <span className="text-xs text-white/70 uppercase tracking-wider block mb-1">
                     {copy.bizumCodeLabel}
                   </span>
                   <span
-                    className="text-5xl sm:text-6xl font-normal text-white block leading-none mb-3"
+                    className="text-5xl sm:text-6xl font-normal text-white block leading-none mb-3 select-all"
                     style={{ fontFamily: 'var(--font-editorial)' }}
                   >
                     03367
@@ -378,13 +369,6 @@ export default async function DonarPage({
                   </p>
                 </div>
 
-                <div className="flex flex-col sm:items-end gap-3 shrink-0">
-                  <CopyBizumButton
-                    code="03367"
-                    labelCopy={copy.bizumCopy}
-                    labelCopied={copy.bizumCopied}
-                  />
-                </div>
               </div>
 
             </div>

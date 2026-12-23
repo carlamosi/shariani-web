@@ -51,7 +51,7 @@ export function Footer() {
     >
       {/* Background wordmark */}
       <div
-        className="absolute bottom-0 right-0 pointer-events-none select-none"
+        className="hidden md:block absolute bottom-0 right-0 pointer-events-none select-none"
         aria-hidden="true"
         style={{ lineHeight: 0.85, overflow: 'hidden', maxWidth: '70vw' }}
       >
@@ -70,16 +70,16 @@ export function Footer() {
         </span>
       </div>
 
-      <div className="container-page max-w-5xl mx-auto relative z-10 pt-14 md:pt-16">
+      <div className="container-page max-w-5xl mx-auto relative z-10 pt-8 md:pt-16">
         <div
-          className="pb-12 md:pb-14 grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-10 border-b"
+          className="pb-5 md:pb-14 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-5 md:gap-8 lg:gap-10 border-b"
           style={{ borderColor: 'rgba(250,248,244,0.08)' }}
         >
           {/* Brand column */}
           <div className="col-span-2 md:col-span-1">
             <Link
               href={`/${locale}`}
-              className="inline-flex items-center gap-1.5 no-underline mb-5"
+              className="inline-flex items-center gap-1.5 no-underline mb-2 md:mb-5"
               aria-label={f.brandAria || 'La Vall × Shariani — Inici'}
             >
               <span
@@ -99,18 +99,18 @@ export function Footer() {
               </span>
             </Link>
             <p
+              className="md:max-w-[220px]"
               style={{
                 fontSize: '13px',
                 color: 'rgba(250,248,244,0.5)',
                 lineHeight: 1.65,
-                maxWidth: '220px',
                 fontFamily: 'var(--font-body)',
               }}
             >
               {f.tagline.split('\n').map((line, i) => (
                 <span key={i}>
-                  {line}
-                  {i < 2 && <br />}
+                  {line}{' '}
+                  {i < 2 && <br className="hidden md:block" />}
                 </span>
               ))}
             </p>
@@ -119,7 +119,7 @@ export function Footer() {
           {/* Navega */}
           <div className="col-span-1">
             <h3
-              className="text-[11px] tracking-[0.16em] uppercase mb-4 font-semibold"
+              className="text-[11px] tracking-[0.16em] uppercase mb-1.5 md:mb-4 font-semibold"
               style={{ color: 'rgba(250,248,244,0.45)', fontFamily: 'var(--font-body)' }}
             >
               {f.navCol}
@@ -148,7 +148,7 @@ export function Footer() {
           {/* Col·labora */}
           <div className="col-span-1">
             <h3
-              className="text-[11px] tracking-[0.16em] uppercase mb-4 font-semibold"
+              className="text-[11px] tracking-[0.16em] uppercase mb-1.5 md:mb-4 font-semibold"
               style={{ color: 'rgba(250,248,244,0.45)', fontFamily: 'var(--font-body)' }}
             >
               {f.colaboraCol}
@@ -198,7 +198,7 @@ export function Footer() {
           {/* Contacte */}
           <div className="col-span-2 md:col-span-1">
             <h3
-              className="text-[11px] tracking-[0.16em] uppercase mb-4 font-semibold"
+              className="sr-only md:not-sr-only md:!mb-4 text-[11px] tracking-[0.16em] uppercase mb-1.5 md:mb-4 font-semibold"
               style={{ color: 'rgba(250,248,244,0.45)', fontFamily: 'var(--font-body)' }}
             >
               {f.contactCol}
@@ -221,8 +221,8 @@ export function Footer() {
                   }}
                 >
                   <span className="block font-medium text-white/90">{f.addressSchool}</span>
-                  <span className="block text-[12px] opacity-80">{f.addressStreet}</span>
-                  <span className="block text-[12px] opacity-80">{f.addressCity}</span>
+                  <span className="md:block text-[12px] opacity-80">{f.addressStreet}<span className="md:hidden">, </span></span>
+                  <span className="md:block text-[12px] opacity-80">{f.addressCity}</span>
                 </a>
               </div>
             </div>
@@ -231,7 +231,7 @@ export function Footer() {
 
         {/* Bottom bar */}
         <div
-          className="py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
+          className="py-3 md:py-6 flex flex-col-reverse sm:flex-row items-start sm:items-center justify-between gap-1 sm:gap-3"
           style={{ fontSize: '12px', color: 'rgba(250,248,244,0.60)' }}
         >
           <p>{f.copyright(year)}</p>

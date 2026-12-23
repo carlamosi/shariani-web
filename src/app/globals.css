@@ -627,21 +627,40 @@ input[type="range"]::-webkit-slider-thumb:active {
   .method-content-fade {
     animation: none !important;
   }
+}
 
+/* Media logos: still grid instead of the marquee on phones and with reduced motion */
+@media (max-width: 639px), (prefers-reduced-motion: reduce) {
   .animate-media-marquee {
-    animation: none !important;
-    width: 100% !important;
-    flex-wrap: wrap !important;
-    justify-content: center !important;
-    padding-right: 0 !important;
+    animation: none;
+    width: 100%;
+    max-width: 44rem;
+    margin-inline: auto;
+    padding: 0 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .animate-media-marquee > * {
+    width: 50%;
+    height: 4.5rem;
+    padding: 0 0.75rem;
   }
 
   .animate-media-marquee > [aria-hidden="true"] {
     display: none;
   }
 
+  .animate-media-marquee img {
+    width: auto;
+    height: auto;
+    max-width: min(100%, 9rem);
+    max-height: 2.5rem;
+  }
+
   .media-mask-fade {
-    mask-image: none !important;
-    -webkit-mask-image: none !important;
+    mask-image: none;
+    -webkit-mask-image: none;
   }
 }

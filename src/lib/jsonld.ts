@@ -59,7 +59,6 @@ const ORG_NODE = {
   },
   sameAs: [
     'https://www.teaming.net/unaescuela-milesdesuenosenkenia',
-    'https://www.instagram.com/amara.la_vall/',
     // TODO: add iHelp and any other verified social profiles when confirmed.
   ],
   parentOrganization: {

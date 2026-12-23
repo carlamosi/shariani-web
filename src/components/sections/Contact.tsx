@@ -6,27 +6,6 @@ import { useLang } from '@/context/LangContext';
 
 const MAPS_URL =
   'https://www.google.com/maps/place//data=!4m2!3m1!1s0x12a4942497a6cf55:0xef891ebd88b4d839?sa=X&ved=1t:8290&ictx=111';
-const INSTAGRAM_URL = 'https://www.instagram.com/amara.la_vall/';
-
-function IconInstagram() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-    </svg>
-  );
-}
 
 // successBody is rendered as HTML, so user input must be escaped first.
 const escapeHtml = (v: string) =>
@@ -173,20 +152,6 @@ export function Contact() {
                     <span className="text-[var(--ink-muted)] block">{c.addressCity || '08205 Sabadell (Barcelona)'}</span>
                   </a>
                 </div>
-              </div>
-
-              {/* Instagram */}
-              <div className="pt-2 flex items-center gap-2">
-                <a
-                  href={INSTAGRAM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram @amara.la_vall"
-                  className="inline-flex items-center gap-2 px-3.5 min-h-[44px] rounded-full border border-[var(--border)] bg-white text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--forest)] hover:border-[var(--forest)] transition-all shadow-xs"
-                >
-                  <IconInstagram />
-                  <span>@amara.la_vall</span>
-                </a>
               </div>
             </div>
           </div>

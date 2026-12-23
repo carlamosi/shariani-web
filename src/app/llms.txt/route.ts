@@ -54,7 +54,6 @@ export function GET() {
 ## External references
 
 - Teaming fundraising: https://www.teaming.net/unaescuela-milesdesuenosenkenia
-- Instagram: https://www.instagram.com/amara.la_vall/
 - Sitemap: ${SITE_URL}/sitemap.xml
 `;
 

@@ -6,7 +6,7 @@
  * lives here. Null values are hidden gracefully — no empty boxes rendered.
  *
  * On-site payment is NOT implemented. Every donation path is either a Bizum
- * code (copied to clipboard) or an external link.
+ * code or an external link.
  */
 
 export interface VoiceItem {

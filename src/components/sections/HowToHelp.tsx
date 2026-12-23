@@ -7,7 +7,6 @@ import {
   Heart,
   Users,
 } from 'lucide-react';
-import { CopyBizumButton } from '@/components/ui/CopyBizumButton';
 import { useLang } from '@/context/LangContext';
 import { DONATION_CONFIG } from '@/data/donationConfig';
 
@@ -122,19 +121,12 @@ export function HowToHelp() {
             >
               {d.bizumCodeLabel}
             </span>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-2">
-              <span
-                className="text-5xl sm:text-6xl font-normal tracking-tight text-white select-all leading-none tabular-nums"
-                style={{ fontFamily: 'var(--font-editorial)' }}
-              >
-                {DONATION_CONFIG.bizumCode}
-              </span>
-              <CopyBizumButton
-                code={DONATION_CONFIG.bizumCode}
-                labelCopy={d.bizumCopy}
-                labelCopied={d.bizumCopied}
-              />
-            </div>
+            <span
+              className="block text-5xl sm:text-6xl font-normal tracking-tight text-white select-all leading-none tabular-nums mb-3"
+              style={{ fontFamily: 'var(--font-editorial)' }}
+            >
+              {DONATION_CONFIG.bizumCode}
+            </span>
             {d.bizumBankNotice && (
               <p
                 className="text-xs text-white/80 leading-relaxed"

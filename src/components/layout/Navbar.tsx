@@ -408,12 +408,12 @@ export function Navbar() {
         </div>
 
         {/* Mobile controls: "Donar" button stays visible outside the menu */}
-        <div className="lg:hidden flex items-center gap-1 sm:gap-2">
+        <div className="lg:hidden flex items-center gap-2">
           {/* Mobile language toggle (on very narrow phones it lives only inside the menu) */}
           <div ref={mobileLangRef} className="relative hidden min-[380px]:block">
             <button
               onClick={() => setLangOpen(!langOpen)}
-              className={`flex items-center gap-1.5 px-3 py-2 min-h-[44px] min-w-[44px] rounded-full border text-[0.75rem] font-semibold transition-all duration-200 cursor-pointer ${
+              className={`relative after:absolute after:-inset-1 flex items-center gap-1.5 px-3 h-9 rounded-full border text-[0.8125rem] font-semibold transition-all duration-200 cursor-pointer ${
                 isScrolled || menuOpen
                   ? 'text-[var(--ink-muted)] border-[var(--border)] bg-white/70'
                   : 'text-white/90 border-white/30 bg-white/10 backdrop-blur-md'
@@ -452,7 +452,7 @@ export function Navbar() {
           {/* Donar filled button stays visible outside mobile menu */}
           <Link
             href={`/${currentLocale}/donar`}
-            className="relative inline-flex items-center justify-center text-xs font-semibold px-4 py-2 min-h-[44px] rounded-full text-white bg-[var(--forest)] hover:bg-[var(--forest-dark)] border border-white/20 shadow-[0_2px_8px_rgba(24,110,215,0.3)] transition-all duration-200"
+            className="relative inline-flex items-center justify-center after:absolute after:-inset-1 text-[0.8125rem] leading-none font-semibold px-4 h-9 rounded-full text-white bg-[var(--forest)] hover:bg-[var(--forest-dark)] transition-colors duration-200"
           >
             {tr.nav.donate}
           </Link>
